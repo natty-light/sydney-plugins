@@ -1,0 +1,48 @@
+{
+  "name": "sydney-lang",
+  "displayName": "Sydney Language",
+  "description": "Language support for the Sydney programming language",
+  "version": "0.1.0",
+  "publisher": "sydney",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Programming Languages"],
+  "activationEvents": [
+    "onLanguage:sydney"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "sydney",
+        "aliases": ["Sydney", "sydney"],
+        "extensions": [".sy"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sydney",
+        "scopeName": "source.sydney",
+        "path": "./syntaxes/sydney.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Sydney",
+      "properties": {
+        "sydney.lspPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the sydney-lsp binary. If empty, looks for sydney-lsp on PATH."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0"
+  }
+}

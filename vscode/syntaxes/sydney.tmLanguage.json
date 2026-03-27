@@ -1,0 +1,109 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Sydney",
+  "scopeName": "source.sydney",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#annotations" },
+    { "include": "#strings" },
+    { "include": "#characters" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#functions" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.double-slash.sydney",
+      "match": "//.*$"
+    },
+    "annotations": {
+      "name": "meta.annotation.sydney",
+      "match": "#\\[([^\\]]+)\\]",
+      "captures": {
+        "0": { "name": "meta.annotation.sydney" },
+        "1": { "name": "entity.name.function.annotation.sydney" }
+      }
+    },
+    "strings": {
+      "name": "string.quoted.double.sydney",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.sydney",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "characters": {
+      "name": "string.quoted.single.sydney",
+      "match": "'[^'\\\\]'"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.sydney",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.sydney",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.sydney",
+          "match": "\\b(if|else|for|in|return|match|break|continue|spawn)\\b"
+        },
+        {
+          "name": "keyword.declaration.sydney",
+          "match": "\\b(func|define|struct|interface|implementation|import|module|pub|extern|macro)\\b"
+        },
+        {
+          "name": "keyword.other.sydney",
+          "match": "\\b(mut|const)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.sydney",
+          "match": "\\b(int|float|string|bool|byte|any)\\b"
+        },
+        {
+          "name": "storage.type.composite.sydney",
+          "match": "\\b(array|map|fn|result|option|channel)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "name": "constant.language.sydney",
+      "match": "\\b(true|false|null|ok|err|some|none)\\b"
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.sydney",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.sydney" }
+          }
+        },
+        {
+          "name": "support.function.builtin.sydney",
+          "match": "\\b(len|print|println|append|typeof)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "name": "keyword.operator.sydney",
+      "match": "(->|==|!=|<=|>=|&&|\\|\\||[+\\-*/%=<>!])"
+    }
+  }
+}
